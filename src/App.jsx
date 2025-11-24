@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import './App.css';
+import { submitForm } from './apiService';
 
 /**
  * Komponen utama aplikasi dengan tema glassmorphism.
@@ -35,7 +36,7 @@ function App() {
 
   /**
    * Submit form:
-   * - Kirim data ke JSONPlaceholder (API dummy)
+   * - Delegasikan request ke apiService agar App fokus ke UI
    * - Tampilkan hasil respons ID/title/body di card glassmorphism
    */
   const handleSubmit = async (event) => {
@@ -45,26 +46,8 @@ function App() {
     setIsLoading(true);
 
     try {
-      const response = await fetch(
-        'https://jsonplaceholder.typicode.com/posts',
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            title: formData.name,
-            body: `${formData.email} - ${formData.message}`,
-            userId: 1,
-          }),
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error('Gagal mengirim data ke API');
-      }
-
-      const data = await response.json();
+      // Service mengembalikan data JSON siap pakai
+      const data = await submitForm(formData);
       setApiResponse(data);
 
       // Reset form setelah submit berhasil
